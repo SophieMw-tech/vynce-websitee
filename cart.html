@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Your Cart</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Shopping Cart</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="products.html">Shop</a>
+    </nav>
+  </header>
+  <div id="cart"></div>
+  <a href="checkout.html" class="btn">Proceed to Checkout</a>
+  <script>
+    const cart = JSON.parse(localStorage.getItem('cart')) || [];
+    const container = document.getElementById('cart');
+    let total = 0;
+    cart.forEach(item => {
+      const div = document.createElement('div');
+      div.innerHTML = `${item.name} - $${item.price}`;
+      container.appendChild(div);
+      total += item.price;
+    });
+    const totalDiv = document.createElement('div');
+    totalDiv.innerHTML = `<strong>Total: $${total}</strong>`;
+    container.appendChild(totalDiv);
+  </script>
+</body>
+</html>
